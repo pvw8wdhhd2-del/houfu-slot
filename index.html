@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027年 抱負スロット">
+<meta property="og:description" content="2027年の抱負、回して決めます">
+<meta property="og:url" content="https://pvw8wdhhd2-del.github.io/houfu-slot/">
+<meta property="og:image" content="https://pvw8wdhhd2-del.github.io/houfu-slot/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>2027年 抱負スロット</title>
 <meta name="claude:search" content="2027年の抱負をシュールにランダムで決めるスロット。ボタンを押すと「〇〇を〇〇で〇〇」の3つがドラムロールとともに右から順に止まる。縦書きの一句が和紙に並ぶ見た目で、模様替えもできる。抱負ガチャ、抱負ルーレット。">
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -139,7 +145,7 @@ $('copy').onclick=async()=>{
 };
 $('theme').onclick=()=>{document.body.dataset.bg=((+document.body.dataset.bg||0)+1)%3};
 $('share').onclick=async()=>{
-  const text=result+'\nhttps://claude.ai/artifact/XeK6NF1Xka6tE733GbaoX2';
+  const text=result+'\nhttps://pvw8wdhhd2-del.github.io/houfu-slot/';
   try{await navigator.share({text})}
   catch(e){
     if(e.name==='AbortError')return;
