@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027年 抱負スロット</title>
+<meta name="claude:search" content="2027年の抱負をシュールにランダムで決めるスロット。ボタンを押すと「〇〇を〇〇で〇〇」の3つがドラムロールとともに右から順に止まる。縦書きの一句が和紙に並ぶ見た目で、模様替えもできる。抱負ガチャ、抱負ルーレット。">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#ffffff;--line:#ddd2b8;--ink:#222;--btn:#fffdf7;--hit:#b7282e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Yuji Syuku","Hiragino Mincho ProN",serif;text-align:center;overflow-x:hidden}
+body[data-bg="1"]{background:repeating-linear-gradient(90deg,transparent 0 34px,var(--line) 34px 40px,transparent 40px 90px),var(--paper)}
+body[data-bg="2"]{background:radial-gradient(circle at 50% 100%,transparent 9px,var(--line) 10px 12px,transparent 13px 19px,var(--line) 20px 22px,transparent 23px) 0 0/48px 24px,var(--paper)}
+main{max-width:440px;margin:auto;padding:16px;min-height:calc(100vh - 32px);display:flex;flex-direction:column}
+h1{font-size:1.2rem;margin:0;font-weight:400}
+.stage{flex:1;display:flex;flex-direction:row-reverse;justify-content:center;gap:26px;padding:24px 0}
+.row{display:flex;flex-direction:column;align-items:center}
+.row:nth-child(2){margin-top:40px}.row:nth-child(3){margin-top:80px}
+.reel{writing-mode:vertical-rl;font-size:clamp(1.8rem,8.5vw,2.3rem);white-space:nowrap;min-height:10em}
+.row span{display:none}
+.row:first-child .reel::after{content:"を"}
+.spin{opacity:.4}
+.done{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.2)}}
+#bang{height:2.4rem;font-size:1.8rem;color:var(--hit)}
+.bar{display:flex;gap:8px}
+button{flex:1;font:inherit;font-size:1.05rem;color:inherit;background:var(--btn);border:2px solid var(--ink);border-radius:8px;padding:14px 4px;cursor:pointer}
+#go{background:var(--hit);color:#fff;font-size:1.3rem;flex:1.5}
+button:disabled{opacity:.5;cursor:default}
+#mute,#bgm{align-self:flex-end;flex:0;white-space:nowrap;font-size:.85rem;padding:6px 10px;margin-bottom:6px}
+#msg{min-height:1.4em;margin:8px 0 0}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translate(-9px,4px)}40%,80%{transform:translate(9px,-4px)}}
+i{position:fixed;top:-20px;width:12px;height:12px;border-radius:70% 0;pointer-events:none;animation:fall 1.8s ease-in forwards}
+.gold .reel{color:transparent;background:linear-gradient(160deg,#8a6100,#e6b422 30%,#fff3a0 45%,#c99700 60%,#8a6100) 0 0/100% 200%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px #ffcf33);animation:shine 1.2s linear infinite alternate}
+.gold .stage{background:radial-gradient(closest-side,#ffd70066,transparent)}
+.gold #bang{color:#b8860b;text-shadow:0 0 10px #ffd700}
+@keyframes shine{to{background-position:0 100%}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.shake,.done{animation:none}i{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;justify-content:flex-end;gap:6px"><button id="bgm" aria-pressed="false">BGMを流す</button><button id="mute" aria-pressed="false">音あり</button></div>
+<h1>2027年の抱負、<br>回して決めます</h1>
+<div class="stage">
+<div class="row"><div class="reel">なにか</div><span>を</span></div>
+<div class="row"><div class="reel">どこかで</div><span></span></div>
+<div class="row"><div class="reel">どうにかする</div><span></span></div>
+</div>
+<div id="bang" aria-live="polite"></div>
+<div class="bar">
+<button id="theme">模様替え</button>
+<button id="go">詠む</button>
+<button id="copy" disabled>写す</button>
+<button id="share" disabled>共有</button>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const words=[
+["納豆","ちくわ","上司の靴下","自分の影","こんにゃく","ひつじ","リモコン","将来の不安","食パン","校長の銅像","ブロッコリー","Wi-Fi","おばあちゃんの知恵","マンホール","前髪","消しゴムのカス","愛","恋","黒歴史","封印されし左手","祖母の歯","脂汗","イーロンマスク","今年"],
+["全力で","真顔で","小声で","逆立ちで","富士山頂で","エレベーターの中で","白目で","パジャマ姿で","深夜のコンビニで","実況つきで","忍び足で","涙ながらに","役所の窓口で","スローモーションで","親戚一同の前で","右手だけで","ガラパゴス諸島で","同窓会で","モッツァレラゲームのように","自由の女神の上で","ワールドカップで","幸せに"],
+["育てる","説得する","磨く","崇拝する","温める","追いかける","数える","襲名する","発酵させる","胴上げする","弟子にする","冷凍保存する","口説く","整列させる","世界遺産にする","見つめ直す","降臨させる","破壊する","食べる","喰らいつく","検討する","忘れる","投げる","すごす"]];
+const reels=[...document.querySelectorAll('.reel')],$=id=>document.getElementById(id);
+let ac,muted=false,result='';
+function beep(f,d,v,type){
+  if(muted||!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+function taiko(v,d){
+  if(muted||!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(55,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+function hyoshigi(){beep(1250,.1,.4,'triangle');beep(2650,.05,.15,'sine')}
+function koto(){[587,622,784,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.9,.18,'triangle'),i*90))}
+const tune=[587,0,784,880,1175,0,880,784,880,0,784,587,659,0,587,0,880,1175,1319,0,1175,880,784,0,659,784,880,0,587,0,0,0];
+let bgm,step=0;
+$('bgm').onclick=e=>{
+  try{ac=ac||new AudioContext();ac.resume()}catch(x){return}
+  if(bgm){clearInterval(bgm);bgm=null}
+  else bgm=setInterval(()=>{
+    if(document.hidden)return;
+    const n=step++%tune.length;
+    if(tune[n])beep(tune[n],1.1,.07,'triangle');
+    if(n%8===0)beep(147,2.4,.08,'sine');
+  },330);
+  e.target.textContent=bgm?'BGMを止める':'BGMを流す';e.target.setAttribute('aria-pressed',!!bgm);
+};
+$('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'音なし':'音あり';e.target.setAttribute('aria-pressed',muted)};
+$('go').onclick=()=>{
+  try{ac=ac||new AudioContext();ac.resume()}catch(e){}
+  $('go').disabled=$('copy').disabled=$('share').disabled=true;$('bang').textContent='ドゥルルル…';$('msg').textContent='';
+  document.body.classList.remove('shake','gold');
+  const stops=[1100,2000,3200],start=Date.now(),picked=[];
+  reels.forEach(r=>r.className='reel spin');
+  const timer=setInterval(()=>{
+    taiko(.15+(Date.now()-start)/8000,.09);
+    reels.forEach((r,i)=>{
+      if(picked[i])return;
+      const w=words[i][Math.random()*words[i].length|0];
+      r.textContent=w;
+      if(Date.now()-start>=stops[i]){picked[i]=w;r.className='reel done';hyoshigi()}
+    });
+    if(picked.filter(Boolean).length===3){clearInterval(timer);finish(picked)}
+  },70);
+};
+function finish(p){
+  result='2027年の抱負：'+p[0]+'を'+p[1]+p[2];
+  $('bang').textContent='バン！！';
+  taiko(.9,1.1);koto();
+  document.body.classList.add('shake');
+  for(let n=0;n<40;n++){
+    const c=document.createElement('i');
+    c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#f4a8b8','#e8344e','#d9a72e','#fbd3dc'][n%4]+';animation-delay:'+Math.random()*.4+'s';
+    document.body.append(c);setTimeout(()=>c.remove(),2400);
+  }
+  if(p.join('')==='今年幸せにすごす'){
+    document.body.classList.add('gold');$('bang').textContent='祝 超大吉 祝';
+    for(let n=0;n<160;n++){
+      const c=document.createElement('i');
+      c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#ffd700','#fff1a8','#d4a017','#e8344e'][n%4]+';animation-delay:'+Math.random()*3+'s';
+      document.body.append(c);setTimeout(()=>c.remove(),5000);
+    }
+    [600,1300,2000].forEach(t=>setTimeout(()=>{taiko(.9,.8);koto()},t));
+  }
+  $('go').disabled=$('copy').disabled=$('share').disabled=false;try{localStorage.setItem('houfu2027',JSON.stringify(p))}catch(e){}
+  lock();
+}
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(result);$('msg').textContent='コピーしました'}
+  catch(e){$('msg').textContent=result}
+};
+$('theme').onclick=()=>{document.body.dataset.bg=((+document.body.dataset.bg||0)+1)%3};
+$('share').onclick=async()=>{
+  const text=result+'\nhttps://claude.ai/artifact/XeK6NF1Xka6tE733GbaoX2';
+  try{await navigator.share({text})}
+  catch(e){
+    if(e.name==='AbortError')return;
+    try{await navigator.clipboard.writeText(text);$('msg').textContent='共有用の文をコピーしました。貼り付けて送ってください'}
+    catch(x){$('msg').textContent=text}
+  }
+};
+document.addEventListener('click',e=>{if(!bgm&&e.target.id!=='bgm')$('bgm').click()},{once:true});
+function lock(){$('go').disabled=true;$('go').textContent='決定'}
+try{
+  const p=JSON.parse(localStorage.getItem('houfu2027'));
+  if(p){
+    reels.forEach((r,i)=>r.textContent=p[i]);
+    result='2027年の抱負：'+p[0]+'を'+p[1]+p[2];
+    if(p.join('')==='今年幸せにすごす')document.body.classList.add('gold');
+    $('copy').disabled=$('share').disabled=false;lock();
+    $('msg').textContent='あなたの抱負はもう決まっています';
+  }
+}catch(e){}
+</script>
+</body>
+</html>
